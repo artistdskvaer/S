@@ -1,330 +1,95 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="l-ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DSKVAER — Мария курс Удачи</title>
-  <meta name="description" content="DSKVAER – независимый разработчик игры «Мария курс Удачи» для Android.">
-  <link rel="icon" href="Logo.png">
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    * { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
-    h1, h2, h3 { font-family: 'Balsamiq Sans', 'Inter', sans-serif; }
-    html { scroll-behavior: smooth; }
-    .hero-glow {
-      background:
-        radial-gradient(circle at 18% 25%, rgba(168, 85, 247, 0.30), transparent 46%),
-        radial-gradient(circle at 82% 30%, rgba(216, 180, 254, 0.20), transparent 46%),
-        radial-gradient(circle at 50% 82%, rgba(192, 132, 252, 0.18), transparent 52%);
-    }
-    .grid-bg {
-      background-image: linear-gradient(rgba(216,180,254,0.045) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(216,180,254,0.045) 1px, transparent 1px);
-      background-size: 40px 40px;
-    }
-    @media (max-width: 640px) { .nav-links { display: none; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мария курс Удачи — пиратское приключение для Android</title>
+<meta name="description" content="Мария сбежала с пиратского корабля и очнулась с чужим долгом. Торговля, морские бои и портовые города. Одиночная 2D-игра для Android, в разработке.">
+<meta name="theme-color" content="#0b4a63">
+<link rel="canonical" href="https://artistdskvaer.github.io/S/">
+<link rel="icon" href="Logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maria: Route of Fortune">
+<meta property="og:description" content="A runaway, a debt she never owed and a ship that barely floats. 2D pirate adventure for Android, in development.">
+<meta property="og:url" content="https://artistdskvaer.github.io/S/">
+<meta property="og:image" content="https://artistdskvaer.github.io/S/img/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RouteOfFortune">
+<script>(function(){var q=/[?&]lang=(ru|en)/.exec(location.search),s;try{s=localStorage.getItem('lang')}catch(e){}var l=q?q[1]:s||(/^(ru|uk|be|kk)/i.test(navigator.language||'ru')?'ru':'en');document.documentElement.className='l-'+l;document.documentElement.lang=l})()</script>
+<link rel="stylesheet" href="site.css">
 </head>
-<body class="bg-[#0d0816] text-slate-100 antialiased selection:bg-purple-500 selection:text-white">
+<body>
+<a class="skip" href="#game"><span data-ru lang="ru">К игре</span><span data-en lang="en">Skip to the game</span></a>
+<header class="top"><div class="wrap">
+<a class="brand" href="#top"><img src="Logo.png" width="36" height="36" alt="">DSKVAER</a>
+<nav><a href="#story"><span data-ru lang="ru">История</span><span data-en lang="en">Story</span></a><a href="#game"><span data-ru lang="ru">Игра</span><span data-en lang="en">Game</span></a><a href="#people"><span data-ru lang="ru">Жители</span><span data-en lang="en">People</span></a><a href="#about"><span data-ru lang="ru">Разработчик</span><span data-en lang="en">Developer</span></a><a href="#contact"><span data-ru lang="ru">Контакты</span><span data-en lang="en">Contact</span></a></nav>
+<button id="lang" type="button"><span data-ru lang="ru">English</span><span data-en lang="en">Русский</span></button>
+</div></header>
 
-  <!-- Header -->
-  <header class="border-b border-white/10 bg-[#0d0816]/90 backdrop-blur sticky top-0 z-40">
-    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
-      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
-        <img src="Logo.png" width="36" height="36" alt="DSKVAER" class="w-9 h-9 rounded-xl object-cover shadow-lg shadow-purple-500/30 border border-purple-300/40">
-        <span class="font-bold tracking-tight text-white text-base sm:text-lg">DSKVAER</span>
-      </a>
-      <nav class="nav-links flex items-center gap-6 text-sm text-slate-300">
-        <a href="#games" class="hover:text-white transition" data-i18n="navGame">Игра</a>
-        <a href="#about" class="hover:text-white transition" data-i18n="navAbout">О разработчике</a>
-        <a href="#privacy" class="hover:text-white transition" data-i18n="navPrivacy">Конфиденциальность</a>
-        <a href="#contact" class="hover:text-white transition" data-i18n="navContact">Контакты</a>
-      </nav>
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="lang-btn" type="button" class="px-3 py-1.5 rounded-xl bg-purple-400/15 hover:bg-purple-400/25 border border-purple-300/30 text-xs font-semibold text-purple-200 transition">
-          EN
-        </button>
-        <a href="#contact" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs sm:text-sm font-medium text-white transition" data-i18n="navSupport">
-          Поддержка
-        </a>
-      </div>
-    </div>
-  </header>
+<main>
+<section class="hero" id="top">
+<picture><img class="hero-art" src="img/hero.webp" width="1920" height="823" alt="Мария на берегу выжимает мокрые волосы" data-alt-en="Maria on the beach wringing out her wet hair" fetchpriority="high"></picture>
+<div class="wrap hero-in"><div class="hero-text">
+<h1><span data-ru><img src="img/title_ru.webp" width="620" height="331" alt="Мария курс Удачи"></span><span data-en><img src="img/title_en.webp" width="620" height="331" alt="Maria: Route of Fortune"></span></h1>
+<p class="lead" data-ru lang="ru">Пиратское приключение для Android. Беглянка, чужой долг и корабль, который еле держится на воде.</p><p class="lead" data-en lang="en">A pirate adventure for Android. A runaway, a debt she never owed and a ship that barely floats.</p>
+<p class="cta"><a class="btn" href="https://x.com/RouteOfFortune" target="_blank" rel="noopener"><span data-ru lang="ru">Следить за игрой в X</span><span data-en lang="en">Follow the game on X</span></a><a class="btn ghost" href="#shots"><span data-ru lang="ru">Смотреть кадры</span><span data-en lang="en">See screenshots</span></a></p>
+<p class="note" data-ru lang="ru">Игра в разработке, даты выхода пока нет.</p><p class="note" data-en lang="en">In development, no release date yet.</p>
+</div></div>
+<svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48c120-40 240-40 360 0s240 40 360 0 240-40 360 0 240 40 360 0v60H0z"/></svg>
+</section>
 
-  <!-- Hero -->
-  <section id="top" class="relative overflow-hidden hero-glow grid-bg border-b border-white/5">
-    <div class="max-w-6xl mx-auto px-5 py-16 sm:py-24 grid md:grid-cols-12 gap-10 items-center">
-      <div class="md:col-span-7">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-400/15 border border-purple-300/30 text-purple-200 text-xs font-medium mb-6">
-          <span class="w-1.5 h-1.5 rounded-full bg-fuchsia-300"></span>
-          <span>DSKVAER • Unity 2D &amp; Google Play</span>
-        </div>
-        <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-white leading-[1.08] mb-5" data-i18n="heroTitle">
-          Мария курс Удачи
-        </h1>
-        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mb-4" data-i18n="heroDesc">
-          Пиратское приключение для Android: торговля, морские бои и портовые города. Одиночная ролевая игра в рисованном 2D.
-        </p>
-        <p class="text-sm text-purple-200/90 mb-8" data-i18n="heroSub">
-          Игра в разработке • В море вид сверху, на берегу — платформер.
-        </p>
-        <div class="flex flex-wrap gap-3">
-          <a href="#games" class="px-6 py-3 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-semibold text-sm transition shadow-lg shadow-purple-500/30" data-i18n="ctaGame">
-            Смотреть игру
-          </a>
-          <a href="#privacy" class="px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-100 font-semibold text-sm transition" data-i18n="ctaPrivacy">
-            Политика конфиденциальности
-          </a>
-        </div>
-      </div>
-      <div class="md:col-span-5">
-        <div class="rounded-3xl overflow-hidden border border-purple-300/25 bg-[#180f28] shadow-2xl shadow-purple-950/70">
-          <img src="maria.jpg" width="1024" height="1024" alt="Мария, рыжеволосая пиратка в красной бандане" class="w-full h-auto object-cover">
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="wrap" id="story">
+<h2><span data-ru lang="ru">С чего всё началось</span><span data-en lang="en">How it began</span></h2>
+<ol class="strip">
+<li><img src="img/c1.webp" width="1200" height="675" alt="Мария и капитан Баркус над картой" data-alt-en="Maria and Captain Barkus over a map" loading="lazy"><p data-ru lang="ru">Капитан Баркус показал Марии карту и не предложил уйти.</p><p data-en lang="en">Captain Barkus showed Maria a map. Leaving was not on it.</p></li>
+<li><img src="img/c2.webp" width="1200" height="675" alt="Мария прыгает за борт с саблей" data-alt-en="Maria leaps overboard with a sabre" loading="lazy"><p data-ru lang="ru">Мария ушла сама. Через борт.</p><p data-en lang="en">So Maria left on her own. Over the side.</p></li>
+<li><img src="img/c3.webp" width="1200" height="675" alt="Мария без чувств на песке" data-alt-en="Maria unconscious on the sand" loading="lazy"><p data-ru lang="ru">Очнулась на берегу. Потом выяснилось, что на ней ещё и чужой долг.</p><p data-en lang="en">She woke up on a beach. Then came the news about somebody else’s debt.</p></li>
+</ol>
+</section>
 
-  <!-- Featured Game & Screenshots -->
-  <section id="games" class="max-w-6xl mx-auto px-5 py-20">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-widest text-purple-300 mb-2" data-i18n="gamesKicker">Портфолио</p>
-        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="gamesTitle">Море сверху, порт сбоку</h2>
-      </div>
-      <span class="text-xs text-slate-400" data-i18n="gamesPlatform">Платформа: Android 7.1 и новее (Google Play)</span>
-    </div>
+<section class="wrap" id="game">
+<h2><span data-ru lang="ru">Море сверху, порт сбоку</span><span data-en lang="en">Top-down at sea, side-on in port</span></h2>
+<p class="intro" data-ru lang="ru">В море вы ведёте корабль с видом сверху. На берегу игра становится платформером, а город живёт по часам: лавки закрываются, фонари зажигаются, на улицы выходят другие люди.</p><p class="intro" data-en lang="en">At sea you steer your ship from above. Ashore it becomes a platformer, and the town keeps its own hours: shops close, lamps are lit, and different people come out.</p>
+<div class="day" id="day" data-t="day">
+<div class="day-pics"><img src="img/t_day.webp" width="1600" height="900" alt="Улица Старой Гавани днём" data-alt-en="An Old Harbor street by day" loading="lazy"><img src="img/t_dusk.webp" width="1600" height="900" alt="Та же улица на закате" data-alt-en="The same street at sunset" loading="lazy"><img src="img/t_night.webp" width="1600" height="900" alt="Та же улица ночью" data-alt-en="The same street at night" loading="lazy"></div>
+<div class="day-ctl" role="group" aria-label="Время суток">
+<button type="button" data-t="day" aria-pressed="true"><span data-ru lang="ru">День</span><span data-en lang="en">Day</span></button><button type="button" data-t="dusk" aria-pressed="false"><span data-ru lang="ru">Закат</span><span data-en lang="en">Sunset</span></button><button type="button" data-t="night" aria-pressed="false"><span data-ru lang="ru">Ночь</span><span data-en lang="en">Night</span></button></div>
+</div>
+<div class="feats"><div><h3><span data-ru lang="ru">Торговля</span><span data-en lang="en">Trade</span></h3><p data-ru lang="ru">Купить дешевле, продать дороже, поторговаться и вовремя услышать слух в таверне. Это главный честный заработок. Нечестные тоже есть.</p><p data-en lang="en">Buy low, sell high, haggle, and catch the right rumour at the tavern. It is the main honest way to earn. There are dishonest ones too.</p></div><div><h3><span data-ru lang="ru">Корабли</span><span data-en lang="en">Ships</span></h3><p data-ru lang="ru">Девять классов, от шлюпки до линейного корабля. Орудия, броня, паруса, команда и окраска — на ваш вкус и кошелёк.</p><p data-en lang="en">Nine classes, from a rowing boat to a ship of the line. Guns, armour, sails, crew and paint, as far as your purse allows.</p></div><div><h3><span data-ru lang="ru">Берег</span><span data-en lang="en">Ashore</span></h3><p data-ru lang="ru">В порту игра становится платформером: Мария бегает, лазит, плавает, дерётся и удит рыбу.</p><p data-en lang="en">In port the game turns into a platformer: Maria runs, climbs, swims, fights and fishes.</p></div><div><h3><span data-ru lang="ru">Репутация</span><span data-en lang="en">Reputation</span></h3><p data-ru lang="ru">Купцы, корсары и подполье помнят ваши поступки. От этого зависят цены, задания и то, кто ждёт за углом.</p><p data-en lang="en">Merchants, corsairs and the underworld remember what you do. It changes prices, jobs and who is waiting round the corner.</p></div></div>
+</section>
 
-    <div class="rounded-3xl border border-white/10 bg-[#180f28]/80 p-6 sm:p-10 mb-8">
-      <div class="flex flex-wrap items-center gap-2 mb-4">
-        <span class="px-2.5 py-1 rounded-md bg-purple-400/15 border border-purple-300/30 text-purple-200 text-xs font-medium">Maria: Route of Fortune</span>
-        <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-slate-300 text-xs font-medium" data-i18n="genreBadge">Одиночная 2D RPG</span>
-      </div>
-      <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl mb-8" data-i18n="gamesDesc">
-        В море вы управляете кораблём с видом сверху. На берегу игра становится платформером: Мария бегает, плавает, дерётся и говорит с жителями.
-      </p>
+<section class="wrap" id="shots">
+<h2><span data-ru lang="ru">Кадры из игры</span><span data-en lang="en">Screenshots</span></h2>
+<div class="gal"><button type="button" class="shot" data-i="0"><img src="img/s_port_day.webp" width="1280" height="720" alt="Старая Гавань днём" data-alt-en="Old Harbor by day" loading="lazy"><span class="cap"><span data-ru lang="ru">Старая Гавань днём</span><span data-en lang="en">Old Harbor by day</span></span></button><button type="button" class="shot" data-i="1"><img src="img/s_sea.webp" width="1280" height="720" alt="Свой корабль и чужие паруса" data-alt-en="Your ship and someone else’s sails" loading="lazy"><span class="cap"><span data-ru lang="ru">Свой корабль и чужие паруса</span><span data-en lang="en">Your ship and someone else’s sails</span></span></button><button type="button" class="shot" data-i="2"><img src="img/s_bank.webp" width="1280" height="720" alt="Банк на закате. Долги тут помнят" data-alt-en="The bank at sunset. They remember debts" loading="lazy"><span class="cap"><span data-ru lang="ru">Банк на закате. Долги тут помнят</span><span data-en lang="en">The bank at sunset. They remember debts</span></span></button><button type="button" class="shot" data-i="3"><img src="img/s_dungeon.webp" width="1280" height="720" alt="Подземелье под Подковой" data-alt-en="The dungeon under Podkova" loading="lazy"><span class="cap"><span data-ru lang="ru">Подземелье под Подковой</span><span data-en lang="en">The dungeon under Podkova</span></span></button><button type="button" class="shot" data-i="4"><img src="img/s_tailor.webp" width="1280" height="720" alt="Лавка портной" data-alt-en="The tailor’s shop" loading="lazy"><span class="cap"><span data-ru lang="ru">Лавка портной</span><span data-en lang="en">The tailor’s shop</span></span></button><button type="button" class="shot" data-i="5"><img src="img/s_room.webp" width="1280" height="720" alt="Внутри трактира" data-alt-en="Inside the tavern" loading="lazy"><span class="cap"><span data-ru lang="ru">Внутри трактира</span><span data-en lang="en">Inside the tavern</span></span></button><button type="button" class="shot" data-i="6"><img src="img/s_lookout.webp" width="1280" height="720" alt="Город за стеной" data-alt-en="The town beyond the wall" loading="lazy"><span class="cap"><span data-ru lang="ru">Город за стеной</span><span data-en lang="en">The town beyond the wall</span></span></button></div>
+</section>
 
-      <div class="grid md:grid-cols-2 gap-6">
-        <figure class="rounded-2xl overflow-hidden border border-white/10 bg-[#0d0816] group">
-          <img src="sea.jpg" alt="Морской бой с видом сверху" class="w-full h-auto object-cover group-hover:scale-[1.01] transition duration-300">
-          <figcaption class="px-4 py-3 text-xs sm:text-sm text-slate-300" data-i18n="capSea">Встреча с пиратами в море</figcaption>
-        </figure>
-        <figure class="rounded-2xl overflow-hidden border border-white/10 bg-[#0d0816] group">
-          <img src="port.jpg" alt="Мария под водой у причала" class="w-full h-auto object-cover group-hover:scale-[1.01] transition duration-300">
-          <figcaption class="px-4 py-3 text-xs sm:text-sm text-slate-300" data-i18n="capPort">Под водой у причала</figcaption>
-        </figure>
-      </div>
-    </div>
+<section class="wrap" id="people">
+<h2><span data-ru lang="ru">Кого вы встретите</span><span data-en lang="en">Who you will meet</span></h2>
+<ul class="people"><li><img src="img/p_hero.webp" width="256" height="256" alt="" loading="lazy"><div><h3><span data-ru lang="ru">Мария</span><span data-en lang="en">Maria</span></h3><p class="role" data-ru lang="ru">Героиня</p><p class="role" data-en lang="en">The heroine</p><p data-ru lang="ru">Сбежала с пиратского корабля в чём была. Не сдаётся, но в обморок падает.</p><p data-en lang="en">Jumped off a pirate ship with nothing but her clothes. Never gives up. Does faint, though.</p></div></li><li><img src="img/p_marta.webp" width="256" height="256" alt="" loading="lazy"><div><h3><span data-ru lang="ru">Марта Велес</span><span data-en lang="en">Marta Veles</span></h3><p class="role" data-ru lang="ru">Банкир порта</p><p class="role" data-en lang="en">Port banker</p><p data-ru lang="ru">Считает монеты быстрее, чем матросы успевают их тратить.</p><p data-en lang="en">Counts coins faster than sailors can spend them.</p></div></li><li><img src="img/p_dedok.webp" width="256" height="256" alt="" loading="lazy"><div><h3><span data-ru lang="ru">Дедок</span><span data-en lang="en">Old Dedok</span></h3><p class="role" data-ru lang="ru">Старик с острова</p><p class="role" data-en lang="en">Old man from the island</p><p data-ru lang="ru">Живёт один, чинит лодку и по утрам воюет с чучелом. Счёт в пользу чучела.</p><p data-en lang="en">Lives alone, mends his boat and fights a scarecrow every morning. The scarecrow is winning.</p></div></li><li><img src="img/p_bor.webp" width="256" height="256" alt="" loading="lazy"><div><h3><span data-ru lang="ru">Бор Стальной Киль</span><span data-en lang="en">Bor Steelkeel</span></h3><p class="role" data-ru lang="ru">Корабельный мастер</p><p class="role" data-en lang="en">Shipwright</p><p data-ru lang="ru">С кораблями разговаривает уважительнее, чем с людьми.</p><p data-en lang="en">Speaks to ships more politely than to people.</p></div></li><li><img src="img/p_lira.webp" width="256" height="256" alt="" loading="lazy"><div><h3><span data-ru lang="ru">Лира Медный Кувшин</span><span data-en lang="en">Lira Copperjug</span></h3><p class="role" data-ru lang="ru">Трактирщица</p><p class="role" data-en lang="en">Tavern keeper</p><p data-ru lang="ru">Держит ухо на причале, руку на кружке и доску заданий под присмотром.</p><p data-en lang="en">One ear on the pier, one hand on the mug, both eyes on the job board.</p></div></li><li><img src="img/p_rovena.webp" width="256" height="256" alt="" loading="lazy"><div><h3><span data-ru lang="ru">Капитан Ровена Блейк</span><span data-en lang="en">Captain Rovena Blake</span></h3><p class="role" data-ru lang="ru">Гильдия корсаров</p><p class="role" data-en lang="en">Corsair guild</p><p data-ru lang="ru">Улыбается, только когда пират просит пощады.</p><p data-en lang="en">Only smiles when a pirate begs for mercy.</p></div></li><li><img src="img/p_xen.webp" width="256" height="256" alt="" loading="lazy"><div><h3><span data-ru lang="ru">Ксен Ржавый Карман</span><span data-en lang="en">Xen Rustpocket</span></h3><p class="role" data-ru lang="ru">Старьёвщик</p><p class="role" data-en lang="en">Junk dealer</p><p data-ru lang="ru">Скупает всё, что не прибито, и торгуется так, будто это искусство.</p><p data-en lang="en">Buys anything not nailed down and haggles as if it were an art.</p></div></li><li><img src="img/p_cat.webp" width="256" height="256" alt="" loading="lazy"><div><h3><span data-ru lang="ru">Нафанаил</span><span data-en lang="en">Nafanail</span></h3><p class="role" data-ru lang="ru">Повелитель порта</p><p class="role" data-en lang="en">Lord of the port</p><p data-ru lang="ru">Ходит где хочет, спит где захочет. Моргнул — «да», не моргнул — «нет».</p><p data-en lang="en">Goes where he likes, sleeps where he likes. A blink means yes. No blink means no.</p></div></li></ul>
+</section>
 
-    <!-- Game Pillars -->
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      <div class="p-6 rounded-2xl bg-[#180f28]/70 border border-white/10">
-        <div class="w-9 h-9 rounded-xl bg-purple-400/15 text-purple-300 flex items-center justify-center mb-3.5">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 10h6M9 14h6M12 7v10"/></svg>
-        </div>
-        <h3 class="text-lg font-bold text-white mb-2" data-i18n="p1Title">Торговля</h3>
-        <p class="text-sm text-slate-400 leading-relaxed" data-i18n="p1Desc">Покупайте дешевле, продавайте дороже, торгуйтесь и слушайте слухи.</p>
-      </div>
-      <div class="p-6 rounded-2xl bg-[#180f28]/70 border border-white/10">
-        <div class="w-9 h-9 rounded-xl bg-fuchsia-400/15 text-fuchsia-200 flex items-center justify-center mb-3.5">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20c2-1 4-1 6 0s4 1 6 0 4-1 6 0"/><path d="M4 17l2-7h12l2 7"/><path d="M12 3v7"/><path d="M12 4l5 3-5 2"/></svg>
-        </div>
-        <h3 class="text-lg font-bold text-white mb-2" data-i18n="p2Title">Корабли</h3>
-        <p class="text-sm text-slate-400 leading-relaxed" data-i18n="p2Desc">Девять классов, от шлюпки до линейного корабля. Орудия, броня, паруса и команда.</p>
-      </div>
-      <div class="p-6 rounded-2xl bg-[#180f28]/70 border border-white/10">
-        <div class="w-9 h-9 rounded-xl bg-violet-400/15 text-violet-300 flex items-center justify-center mb-3.5">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 9 22 9 16.5 13.5 18.5 21 12 16.5 5.5 21 7.5 13.5 2 9 9 9 12 2"/></svg>
-        </div>
-        <h3 class="text-lg font-bold text-white mb-2" data-i18n="p3Title">Развитие</h3>
-        <p class="text-sm text-slate-400 leading-relaxed" data-i18n="p3Desc">Навыки, приёмы, одежда и оружие героини.</p>
-      </div>
-      <div class="p-6 rounded-2xl bg-[#180f28]/70 border border-white/10">
-        <div class="w-9 h-9 rounded-xl bg-purple-400/15 text-purple-200 flex items-center justify-center mb-3.5">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <h3 class="text-lg font-bold text-white mb-2" data-i18n="p4Title">Репутация</h3>
-        <p class="text-sm text-slate-400 leading-relaxed" data-i18n="p4Desc">Купцы, корсары и подполье помнят ваши поступки.</p>
-      </div>
-    </div>
-  </section>
+<section class="wrap two" id="about">
+<div><h2><span data-ru lang="ru">Кто делает игру</span><span data-en lang="en">Who is making it</span></h2>
+<p data-ru lang="ru">DSKVAER — независимый разработчик игр. Сейчас работаю над «Мария курс Удачи», сюжетной игрой о море и торговле на Unity. Рассказываю о ней в X, на YouTube и в TikTok.</p><p data-en lang="en">DSKVAER is an independent game developer, currently making Maria: Route of Fortune, a story-driven game about the sea and trade, in Unity. I post about it on X, YouTube and TikTok.</p>
+<p class="links"><a href="https://x.com/RouteOfFortune" target="_blank" rel="noopener">X · @RouteOfFortune</a><a href="https://www.youtube.com/@GameDSkvaer" target="_blank" rel="noopener">YouTube · @GameDSkvaer</a><a href="https://www.tiktok.com/@mariakursudachi" target="_blank" rel="noopener">TikTok · @mariakursudachi</a></p></div>
+<dl><div><dt><span data-ru lang="ru">Жанр</span><span data-en lang="en">Genre</span></dt><dd><span data-ru lang="ru">Ролевая игра, приключение</span><span data-en lang="en">RPG, adventure</span></dd></div><div><dt><span data-ru lang="ru">Платформа</span><span data-en lang="en">Platform</span></dt><dd><span data-ru lang="ru">Android 7.1 и новее</span><span data-en lang="en">Android 7.1 or later</span></dd></div><div><dt><span data-ru lang="ru">Режим</span><span data-en lang="en">Mode</span></dt><dd><span data-ru lang="ru">Одиночная</span><span data-en lang="en">Single-player</span></dd></div><div><dt><span data-ru lang="ru">Язык игры</span><span data-en lang="en">Game language</span></dt><dd><span data-ru lang="ru">Русский</span><span data-en lang="en">Russian</span></dd></div><div><dt><span data-ru lang="ru">Состояние</span><span data-en lang="en">Status</span></dt><dd><span data-ru lang="ru">В разработке</span><span data-en lang="en">In development</span></dd></div></dl>
+</section>
 
-  <!-- About Developer -->
-  <section id="about" class="border-y border-white/5 bg-[#150d24]/45">
-    <div class="max-w-6xl mx-auto px-5 py-20 grid md:grid-cols-12 gap-10 items-start">
-      <div class="md:col-span-7">
-        <p class="text-xs font-semibold uppercase tracking-widest text-fuchsia-300 mb-2" data-i18n="aboutKicker">О разработчике</p>
-        <div class="flex items-center gap-4 mb-5">
-          <img src="Logo.png" width="56" height="56" alt="Логотип DSKVAER" class="w-14 h-14 rounded-2xl border border-purple-300/35 shadow-lg shadow-purple-900/40 shrink-0">
-          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">DSKVAER</h2>
-        </div>
-        <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl" data-i18n="aboutDesc">
-          DSKVAER – независимый разработчик игр. Сейчас работаю над «Мария курс Удачи», сюжетной игрой о море и торговле на Unity.
-        </p>
-      </div>
-      <dl class="md:col-span-5 rounded-2xl bg-[#130c21]/85 border border-white/10 p-6 grid grid-cols-2 gap-y-3.5 gap-x-4 text-sm">
-        <dt class="text-slate-400" data-i18n="dtGenre">Жанр</dt><dd class="text-white font-medium" data-i18n="ddGenre">Ролевая игра, приключение</dd>
-        <dt class="text-slate-400" data-i18n="dtPlatform">Платформа</dt><dd class="text-white font-medium" data-i18n="ddPlatform">Android 7.1 и новее</dd>
-        <dt class="text-slate-400" data-i18n="dtMode">Режим</dt><dd class="text-white font-medium" data-i18n="ddMode">Одиночная</dd>
-        <dt class="text-slate-400" data-i18n="dtLang">Язык</dt><dd class="text-white font-medium" data-i18n="ddLang">Русский</dd>
-      </dl>
-    </div>
-  </section>
+<section class="wrap" id="contact">
+<h2><span data-ru lang="ru">Написать разработчику</span><span data-en lang="en">Write to the developer</span></h2>
+<p data-ru lang="ru">Вопросы, отзывы и найденные ошибки присылайте на почту.</p><p data-en lang="en">Send questions, feedback and bug reports by email.</p>
+<p class="mail"><a href="mailto:artist.dskvaer@gmail.com">artist.dskvaer@gmail.com</a><button id="copy" type="button"><span data-ru lang="ru">Скопировать</span><span data-en lang="en">Copy</span></button><span id="copied" role="status"></span></p>
+</section>
 
-  <!-- Privacy Policy -->
-  <section id="privacy" class="max-w-4xl mx-auto px-5 py-20">
-    <div class="mb-8">
-      <p class="text-xs font-semibold uppercase tracking-widest text-purple-300 mb-2">Google Play Compliance</p>
-      <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-2" data-i18n="privTitle">Политика конфиденциальности</h2>
-      <p class="text-xs text-slate-400" data-i18n="privDate">Действует с 21 декабря 2026 года • Пакет: com.dskvaer.mariafortune</p>
-    </div>
-    <div class="rounded-3xl border border-white/10 bg-[#180f28]/70 p-6 sm:p-9 space-y-5 text-sm text-slate-300 leading-relaxed" id="priv-body">
-      <div>
-        <h3 class="text-white font-semibold mb-1">1. Общие положения</h3>
-        <p>Игра «Мария курс Удачи» (<code>com.dskvaer.mariafortune</code>), разработчик <strong>DSKVAER</strong>. Настоящая политика описывает обработку данных на сайте и в игре.</p>
-      </div>
-      <div>
-        <h3 class="text-white font-semibold mb-1">2. Данные, хранение и дети</h3>
-        <p>Игра не собирает и не передаёт персональные данные; в ней нет регистрации, рекламы и покупок. Мы сознательно не собираем данные детей младше 13 лет. Прогресс и настройки хранятся только на устройстве — чтобы удалить их, очистите данные игры или удалите её.</p>
-      </div>
-      <div>
-        <h3 class="text-white font-semibold mb-1">3. Обновления и контакты</h3>
-        <p>Если условия изменятся, эта страница обновится до выхода новой версии. Вопросы: <a href="mailto:artist.dskvaer@gmail.com" class="text-purple-300 underline">artist.dskvaer@gmail.com</a>.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section id="contact" class="border-t border-white/5 bg-[#150d24]/55">
-    <div class="max-w-4xl mx-auto px-5 py-20 text-center">
-      <p class="text-xs font-semibold uppercase tracking-widest text-fuchsia-300 mb-2" data-i18n="contactKicker">Обратная связь</p>
-      <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4" data-i18n="contactTitle">Связаться с разработчиком</h2>
-      <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto mb-8" data-i18n="contactDesc">Вопросы, отзывы и баг-репорты по игре отправляйте напрямую на почту:</p>
-      <div class="inline-flex flex-wrap items-center justify-center gap-3 p-2 pl-5 rounded-2xl bg-[#0d0816] border border-white/15">
-        <a href="mailto:artist.dskvaer@gmail.com" class="text-sm sm:text-base font-medium text-white select-all hover:text-purple-200 transition">artist.dskvaer@gmail.com</a>
-        <button id="copy-email-btn" type="button" class="px-4 py-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-white text-xs sm:text-sm font-semibold transition" data-i18n="copyBtn">Скопировать</button>
-      </div>
-      <p id="copy-status" class="text-xs text-fuchsia-300 mt-3 h-4"></p>
-      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-        <a href="https://www.youtube.com/@GameDSkvaer" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-purple-400/20 border border-white/10 hover:border-purple-300/40 text-sm font-medium text-slate-100 transition">
-          <svg class="w-4 h-4 text-fuchsia-300" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-          <span>YouTube · @GameDSkvaer</span>
-        </a>
-        <a href="https://www.tiktok.com/@mariakursudachi?_r=1&amp;_t=ZS-9CMyIhK2zNn" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-purple-400/20 border border-white/10 hover:border-purple-300/40 text-sm font-medium text-slate-100 transition">
-          <svg class="w-4 h-4 text-purple-300" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-          <span>TikTok · @mariakursudachi</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="border-t border-white/10 py-8 px-5">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-      <div>© 2026 DSKVAER. <span data-i18n="rights">Все права защищены.</span></div>
-      <div class="flex items-center gap-5">
-        <a href="#games" class="hover:text-slate-300 transition" data-i18n="navGame">Игра</a>
-        <a href="#privacy" class="hover:text-slate-300 transition" data-i18n="navPrivacy">Конфиденциальность</a>
-        <a href="#contact" class="hover:text-slate-300 transition" data-i18n="navContact">Контакты</a>
-        <a href="https://www.youtube.com/@GameDSkvaer" target="_blank" rel="noopener noreferrer" class="hover:text-purple-200 transition">YouTube</a>
-        <a href="https://www.tiktok.com/@mariakursudachi?_r=1&amp;_t=ZS-9CMyIhK2zNn" target="_blank" rel="noopener noreferrer" class="hover:text-purple-200 transition">TikTok</a>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    var lang = 'ru';
-    var copy = {
-      ru: {
-        navGame: 'Игра', navAbout: 'О разработчике', navPrivacy: 'Конфиденциальность', navContact: 'Контакты', navSupport: 'Поддержка',
-        heroTitle: 'Мария курс Удачи',
-        heroDesc: 'Пиратское приключение для Android: торговля, морские бои и портовые города. Одиночная ролевая игра в рисованном 2D.',
-        heroSub: 'Игра в разработке • В море вид сверху, на берегу — платформер.',
-        ctaGame: 'Смотреть игру', ctaPrivacy: 'Политика конфиденциальности',
-        gamesKicker: 'Портфолио', gamesTitle: 'Море сверху, порт сбоку', gamesPlatform: 'Платформа: Android 7.1 и новее (Google Play)',
-        genreBadge: 'Одиночная 2D RPG',
-        gamesDesc: 'В море вы управляете кораблём с видом сверху. На берегу игра становится платформером: Мария бегает, плавает, дерётся и говорит с жителями.',
-        capSea: 'Встреча с пиратами в море', capPort: 'Под водой у причала',
-        p1Title: 'Торговля', p1Desc: 'Покупайте дешевле, продавайте дороже, торгуйтесь и слушайте слухи.',
-        p2Title: 'Корабли', p2Desc: 'Девять классов, от шлюпки до линейного корабля. Орудия, броня, паруса и команда.',
-        p3Title: 'Развитие', p3Desc: 'Навыки, приёмы, одежда и оружие героини.',
-        p4Title: 'Репутация', p4Desc: 'Купцы, корсары и подполье помнят ваши поступки.',
-        aboutKicker: 'О разработчике',
-        aboutDesc: 'DSKVAER – независимый разработчик игр. Сейчас работаю над «Мария курс Удачи», сюжетной игрой о море и торговле на Unity.',
-        dtGenre: 'Жанр', ddGenre: 'Ролевая игра, приключение',
-        dtPlatform: 'Платформа', ddPlatform: 'Android 7.1 и новее',
-        dtMode: 'Режим', ddMode: 'Одиночная',
-        dtLang: 'Язык', ddLang: 'Русский',
-        privTitle: 'Политика конфиденциальности',
-        privDate: 'Действует с 21 декабря 2026 года • Пакет: com.dskvaer.mariafortune',
-        contactKicker: 'Обратная связь', contactTitle: 'Связаться с разработчиком',
-        contactDesc: 'Вопросы, отзывы и баг-репорты по игре отправляйте напрямую на почту:',
-        copyBtn: 'Скопировать', copied: 'Email скопирован в буфер обмена', rights: 'Все права защищены.',
-        privHtml: '<div><h3 class="text-white font-semibold mb-1">1. Общие положения</h3><p>Игра «Мария курс Удачи» (<code>com.dskvaer.mariafortune</code>), разработчик <strong>DSKVAER</strong>. Настоящая политика описывает обработку данных на сайте и в игре.</p></div><div><h3 class="text-white font-semibold mb-1">2. Данные, хранение и дети</h3><p>Игра не собирает и не передаёт персональные данные; в ней нет регистрации, рекламы и покупок. Мы сознательно не собираем данные детей младше 13 лет. Прогресс и настройки хранятся только на устройстве — чтобы удалить их, очистите данные игры или удалите её.</p></div><div><h3 class="text-white font-semibold mb-1">3. Обновления и контакты</h3><p>Если условия изменятся, эта страница обновится до выхода новой версии. Вопросы: <a href="mailto:artist.dskvaer@gmail.com" class="text-purple-300 underline">artist.dskvaer@gmail.com</a>.</p></div>'
-      },
-      en: {
-        navGame: 'Game', navAbout: 'About', navPrivacy: 'Privacy', navContact: 'Contact', navSupport: 'Support',
-        heroTitle: 'Maria: Route of Fortune',
-        heroDesc: 'A pirate adventure for Android with trading, naval battles and port towns. A single-player RPG in hand-drawn-style 2D.',
-        heroSub: 'In development • Top-down at sea, platformer ashore.',
-        ctaGame: 'View Game', ctaPrivacy: 'Privacy Policy',
-        gamesKicker: 'Portfolio', gamesTitle: 'Top-down at sea, side-on in port', gamesPlatform: 'Platform: Android 7.1 or later (Google Play)',
-        genreBadge: 'Single-player 2D RPG',
-        gamesDesc: 'At sea you steer your ship from above. Ashore the game becomes a platformer: Maria runs, swims, fights and talks to the locals.',
-        capSea: 'Meeting pirates at sea', capPort: 'Underwater by the pier',
-        p1Title: 'Trading', p1Desc: 'Buy low, sell high, haggle and listen to rumours.',
-        p2Title: 'Ships', p2Desc: 'Nine classes, from a rowing boat to a ship of the line. Guns, armour, sails and crew.',
-        p3Title: 'Progression', p3Desc: 'Skills, techniques, clothes and weapons.',
-        p4Title: 'Reputation', p4Desc: 'Merchants, corsairs and the underworld remember what you do.',
-        aboutKicker: 'About the developer',
-        aboutDesc: 'DSKVAER is an independent game developer, currently making Maria: Route of Fortune, a story-driven game about the sea and trade, in Unity.',
-        dtGenre: 'Genre', ddGenre: 'RPG, adventure',
-        dtPlatform: 'Platform', ddPlatform: 'Android 7.1 or later',
-        dtMode: 'Mode', ddMode: 'Single-player',
-        dtLang: 'Language', ddLang: 'Russian',
-        privTitle: 'Privacy Policy',
-        privDate: 'Effective 21 December 2026 • Package: com.dskvaer.mariafortune',
-        contactKicker: 'Support', contactTitle: 'Contact the developer',
-        contactDesc: 'Send questions, feedback, and bug reports directly to:',
-        copyBtn: 'Copy', copied: 'Email copied to clipboard', rights: 'All rights reserved.',
-        privHtml: '<div><h3 class="text-white font-semibold mb-1">1. Overview</h3><p>Game: Maria: Route of Fortune (<code>com.dskvaer.mariafortune</code>), developer <strong>DSKVAER</strong>. This policy describes how data is handled on this website and in the game.</p></div><div><h3 class="text-white font-semibold mb-1">2. Data, storage &amp; children</h3><p>The game does not collect or share personal data. It has no accounts, ads or purchases, and we do not knowingly collect data from children under 13. Progress and settings are stored only on your device — to delete them, clear the game’s data or uninstall it.</p></div><div><h3 class="text-white font-semibold mb-1">3. Updates &amp; contact</h3><p>If this changes, we will update this page before the new version is released. Questions: <a href="mailto:artist.dskvaer@gmail.com" class="text-purple-300 underline">artist.dskvaer@gmail.com</a>.</p></div>'
-      }
-    };
-
-    function applyLang(next) {
-      lang = next;
-      var t = copy[lang];
-      document.documentElement.lang = lang;
-      document.getElementById('lang-btn').textContent = lang === 'ru' ? 'EN' : 'RU';
-      document.title = lang === 'ru' ? 'DSKVAER — Мария курс Удачи' : 'DSKVAER — Maria: Route of Fortune';
-      document.querySelectorAll('[data-i18n]').forEach(function (el) {
-        var k = el.getAttribute('data-i18n');
-        if (t[k]) el.textContent = t[k];
-      });
-      document.getElementById('priv-body').innerHTML = t.privHtml;
-    }
-
-    document.getElementById('lang-btn').addEventListener('click', function () {
-      applyLang(lang === 'ru' ? 'en' : 'ru');
-    });
-
-    document.getElementById('copy-email-btn').addEventListener('click', function () {
-      var email = 'artist.dskvaer@gmail.com';
-      var status = document.getElementById('copy-status');
-      function done() {
-        if (status) { status.textContent = copy[lang].copied; setTimeout(function () { status.textContent = ''; }, 2500); }
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(done).catch(function () {
-          var ta = document.createElement('textarea'); ta.value = email; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();
-        });
-      } else {
-        var ta = document.createElement('textarea'); ta.value = email; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();
-      }
-    });
-  </script>
+<section class="wrap priv" id="privacy">
+<h2><span data-ru lang="ru">Политика конфиденциальности</span><span data-en lang="en">Privacy Policy</span></h2>
+<p class="note" data-ru lang="ru">Действует с 29 декабря 2026 года • Пакет: com.dskvaer.mariafortune</p><p class="note" data-en lang="en">Effective 29 December 2026 • Package: com.dskvaer.mariafortune</p>
+<div data-ru lang="ru"><div><h3>1. Общие положения</h3><p>Игра «Мария курс Удачи» (<code>com.dskvaer.mariafortune</code>), разработчик <strong>DSKVAER</strong>. Настоящая политика описывает обработку данных на сайте и в игре.</p></div><div><h3>2. Данные, хранение и дети</h3><p>Игра не собирает и не передаёт персональные данные; в ней нет регистрации, рекламы и покупок. Мы сознательно не собираем данные детей младше 13 лет. Прогресс и настройки хранятся только на устройстве — чтобы удалить их, очистите данные игры или удалите её.</p></div><div><h3>3. Сайт</h3><p>Сайт не использует аналитику и рекламу. Он размещён на GitHub Pages, поэтому GitHub получает IP-адрес и технические данные браузера. Выбранный язык хранится только в вашем браузере. Если вы напишете нам, адрес почты нужен только для ответа.</p></div><div><h3>4. Обновления и контакты</h3><p>Если условия изменятся, эта страница обновится до выхода новой версии. Вопросы: <a href="mailto:artist.dskvaer@gmail.com">artist.dskvaer@gmail.com</a>.</p></div></div><div data-en lang="en"><div><h3>1. Overview</h3><p>Game: Maria: Route of Fortune (<code>com.dskvaer.mariafortune</code>), developer <strong>DSKVAER</strong>. This policy describes how data is handled on this website and in the game.</p></div><div><h3>2. Data, storage &amp; children</h3><p>The game does not collect or share personal data. It has no accounts, ads or purchases, and we do not knowingly collect data from children under 13. Progress and settings are stored only on your device — to delete them, clear the game’s data or uninstall it.</p></div><div><h3>3. Website</h3><p>This website uses no analytics or ads. It is hosted on GitHub Pages, so GitHub receives your IP address and technical browser data. Your language choice is stored only in your browser. If you write to us, we use your email address only to reply.</p></div><div><h3>4. Updates &amp; contact</h3><p>If this changes, we will update this page before the new version is released. Questions: <a href="mailto:artist.dskvaer@gmail.com">artist.dskvaer@gmail.com</a>.</p></div></div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 DSKVAER. <span data-ru lang="ru">Все права защищены.</span><span data-en lang="en">All rights reserved.</span></span><a href="#privacy"><span data-ru lang="ru">Политика конфиденциальности</span><span data-en lang="en">Privacy policy</span></a></div></footer>
+<dialog id="box" aria-label="Кадр из игры"><img alt=""><p></p><button type="button" class="prev" aria-label="Назад">‹</button><button type="button" class="next" aria-label="Вперёд">›</button><button type="button" class="close" aria-label="Закрыть">×</button></dialog>
+<script src="site.js"></script>
 </body>
 </html>
